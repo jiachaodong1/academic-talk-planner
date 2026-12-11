@@ -12,7 +12,7 @@
   "slide_limit": null,
   "language": "en",
   "template": {
-    "path": "/tmp/academic-deck-selftest-izy1b5o7/template.pptx",
+    "path": "examples/synthetic/template.pptx",
     "mode": "starter",
     "key": [
       "template"
@@ -60,8 +60,8 @@
     }
   ],
   "source_materials": [
-    "/tmp/academic-deck-selftest-izy1b5o7/paper.pdf",
-    "/tmp/academic-deck-selftest-izy1b5o7/template.pptx"
+    "examples/synthetic/paper.pdf",
+    "examples/synthetic/template.pptx"
   ],
   "figure_count": 2,
   "uncertainty": []

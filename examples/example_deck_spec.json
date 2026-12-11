@@ -11,7 +11,7 @@
   "backup_slide_count": 9,
   "language": "en",
   "template": {
-    "path": "/tmp/academic-deck-selftest-izy1b5o7/template.pptx",
+    "path": "examples/synthetic/template.pptx",
     "mode": "starter",
     "theme_font": "Calibri",
     "footer_policy": "preserve"
@@ -155,7 +155,7 @@
       "derived": false,
       "figures": [
         {
-          "path": "/tmp/academic-deck-selftest-izy1b5o7/work/figures/paper-p2-region1.png",
+          "path": "examples/synthetic/figures/paper-p2-region1.png",
           "label": "Figure 1",
           "caption": "Figure 1. Synthetic score over the calibration window (n = 24 runs).",
           "doc": "paper.pdf",
