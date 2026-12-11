@@ -222,7 +222,22 @@ def main():
         else:
             _check(checks, "qa:notes", "pass", f"all {notes} slides carry notes")
     except Exception as e:
-        _check(checks, "qa:pptx_open", "fail", f"python-pptx cannot open deck: {e}")
+        if isinstance(e, ImportError):
+            try:
+                with zipfile.ZipFile(pptx) as z:
+                    names = z.namelist()
+                n_pptx = len([n for n in names if re.match(r"ppt/slides/slide\d+\.xml$", n)])
+                notes = len([n for n in names if re.match(r"ppt/notesSlides/notesSlide\d+\.xml$", n)])
+                metrics.update({"pptx_slides": n_pptx, "pptx_notes": notes})
+                _check(checks, "qa:pptx_open", "warn",
+                       f"python-pptx not installed ({e}); OOXML structure has {n_pptx} slides")
+                _check(checks, "qa:notes", "warn" if notes < len(slides) else "pass",
+                       f"{notes}/{len(slides)} slides carry notes (zip scan)")
+            except Exception as e2:
+                _check(checks, "qa:pptx_open", "fail",
+                       f"python-pptx unavailable and zip scan failed: {e2}")
+        else:
+            _check(checks, "qa:pptx_open", "fail", f"python-pptx cannot open deck: {e}")
     # +mj-lt / +mn-lt are theme font references, not installable font names
     fonts = [f for f in (pptx_fonts(pptx) if pptx.is_file() else []) if not f.startswith("+")]
     missing_fonts = [f for f in fonts if font_available(f) is False]

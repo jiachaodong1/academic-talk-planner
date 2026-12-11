@@ -347,6 +347,18 @@ def main():
         uncertainty.append({"slide_id": None, "status": "warning",
                             "reason": f"fonts not installed locally; renderer may substitute: {metrics['fonts_missing']}"})
 
+    # an honest downgrade when the template could not be used as a template
+    warn_ids = {c.get("id") for c in (checks.get("checks") or []) if c.get("status") == "warn"}
+    template_lost = bool((spec.get("template") or {}).get("path")) and any(
+        k in warn_ids for k in ("template:placeholders", "template:theme_unchanged",
+                                "template:master_layout_chain", "template:layouts_from_template",
+                                "template:read"))
+    if status == "success" and template_lost:
+        status = "partial"
+        if not args.reason:
+            args.reason = ("template was supplied but the deck could not inherit its layouts/theme "
+                           "(stdlib fallback); the deck is still editable, but template compliance is partial")
+
     # an honest shortfall: the planned/contracted slide count could not be met without filler
     planned_target = contract_p.get("slides_target")
     shortfall = (isinstance(planned_target, int)

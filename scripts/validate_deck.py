@@ -699,8 +699,12 @@ def main():
                          "detail": f"{final_audit.get('slide_size_in')} vs template {tpl_audit.get('slide_size_in')}"},
                         {"check": "theme_unchanged", "status": "pass" if t_hash and t_hash == d_hash else "warn",
                          "detail": "theme part identical" if t_hash == d_hash else "theme differs from template"},
-                        {"check": "layouts_from_template", "status": "pass" if not missing else "fail",
-                         "detail": f"used layouts {sorted(used)}; missing from template: {missing}"},
+                        {"check": "layouts_from_template",
+                         "status": ("pass" if (not missing and used) else
+                                    ("warn" if not used else "fail")),
+                         "detail": (f"used layouts {sorted(used)}; missing from template: {missing}"
+                                    if used else
+                                    "no template layout was used (stdlib fallback built a standalone deck)")},
                     ]
                     t_hash_map = tpl_audit.get("master_layout_hashes") or {}
                     d_hash_map = final_audit.get("master_layout_hashes") or {}
